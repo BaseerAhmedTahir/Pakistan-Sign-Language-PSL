@@ -80,3 +80,10 @@ describe("translate: non-manual tier", () => {
     expect(translate("hello doctor", lexicon).nmf).toEqual([]);
   });
 });
+
+ it("treats inherited object names as unknown glosses", () => {
+  expect(glosses("constructor __proto__")).toEqual(["CONSTRUCTOR", "__PROTO__"]);
+});
+ it("does not emit an empty question span", () => {
+  expect(translate("?", lexicon).nmf).toEqual([]);
+});
