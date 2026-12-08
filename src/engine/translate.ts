@@ -113,7 +113,7 @@ export function translate(text: string, lexicon: Lexicon): Translation {
     }
 
     // 4. Single-word lookup.
-    const gloss = lexicon.entries[token];
+    const gloss = Object.prototype.hasOwnProperty.call(lexicon.entries, token) ? lexicon.entries[token] : undefined;
     if (gloss) {
       glosses.push(gloss);
       trace.push({ token, action: "map", detail: `-> ${gloss}` });
@@ -143,7 +143,7 @@ export function translate(text: string, lexicon: Lexicon): Translation {
   if (wh.length > 0) {
     nmf.push({ start: 0, end: result.length, expressions: { angry: 0.35 }, label: "wh-question brow furrow" });
     trace.push({ token: wh.join(" "), action: "nmf", detail: "brow furrow over whole question" });
-  } else if (/[?؟]/.test(text)) {
+  } else if (result.length > 0 && /[?؟]/.test(text)) {
     nmf.push({ start: 0, end: result.length, expressions: { surprised: 0.4 }, label: "yes/no question brow raise" });
     trace.push({ token: "?", action: "nmf", detail: "brow raise over yes/no question" });
   }
